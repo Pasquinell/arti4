@@ -2,11 +2,12 @@
 
 Punto de partida para una sesión nueva. Leé esto primero y después `doc/README.md`, que describe la estructura del sitio, el diseño, el código y la verificación.
 
-Estado al 9/11/2026:
+Estado al 10/11/2026:
 
-- `index.html` está **terminado y verificado en local**: 21 bloques, 38 diagramas, 286 preguntas V/F o de múltiple opción, 48 de desarrollo y un simulacro de 20.
-- **Todavía no está publicado.** Falta crear el repo (punto 1).
-- Ocho bloques o recuadros se armaron sin el texto original (punto 2).
+- `index.html` está **terminado y verificado en local**: 21 bloques, 38 diagramas, 297 preguntas V/F o de múltiple opción, 48 de desarrollo y un simulacro de 20.
+- Segunda iteración hecha: cada bloque tiene un párrafo de **esencia**, y siete textos se cotejaron con el original (Fleury, Repetto, Subirats, Coll-Planas, Buglioli et al., Fernández Castrillo y Giménez). Qué se confirmó y qué se corrigió: `doc/README.md` §5.
+- **Todavía no está publicado.** El repo local ya existe (`main`); falta el remote y el push (punto 1).
+- Quedan tres bloques provisorios y algunos datos sueltos (punto 2).
 
 ---
 
@@ -27,27 +28,32 @@ Estado al 9/11/2026:
 | Ruta | Qué es |
 |---|---|
 | `fuentes/` | Resúmenes de estudiantes de años anteriores (3 PDF). Gitignored. |
+| `fuentes_que_faltaban/` | Originales de la segunda iteración: Fleury, Repetto, Subirats, Coll-Planas, Buglioli et al., Castrillo y Giménez (escaneo), más diapositivas del curso de las clases 1 del módulo I y 1-2 del módulo II. Gitignored. Con derechos de autor: no se publica ni se cita por nombre de archivo. |
 | `evaluaciones/` | Parciales y exámenes 2021-2022 y sin fecha. Gitignored. |
 | `doc/privado/exam_map.md` | **Lo más valioso.** Análisis de los exámenes reales: formato, trampas, prioridad de cada texto, unas 150 preguntas reales con su clave, las 35 ideas que más rinden y la tabla de confusiones entre autores. Gitignored. |
 | `doc/privado/notas/m1.md`…`m6.md` | Notas de cada módulo: qué se verificó y dónde, datos en conflicto, preguntas reales reutilizadas, fuentes web. |
 | `doc/privado/review.md` | Revisión final de contenido. Las 11 correcciones ya están aplicadas. |
 | `doc/privado/SPEC.md` | Especificación con la que se redactó cada módulo: anatomía del bloque, plantillas HTML y vocabulario SVG. |
 
-**Sugerencia:** guardá los textos nuevos en `fuentes/2026/`. Así quedan fuera de git sin tocar el `.gitignore`.
+**Sugerencia:** guardá los textos nuevos en `fuentes/` o en `fuentes_que_faltaban/`. Las dos carpetas ya están en el `.gitignore`.
 
 ---
 
 ## 1. Publicar (no se hizo todavía)
 
+El repo local ya existe, con un primer commit en `main`. Ese commit quedó firmado con la cuenta de trabajo, porque todavía no había remote.
+
 1. **Vos:** creá en github.com, con la sesión de **Pasquinell**, un repo **vacío** llamado `arti4`, sin README, `.gitignore` ni licencia.
 2. Desde `arti4/`, correr:
 
    ```bash
-   git init -b main
    git remote add origin git@github-pasquinell:Pasquinell/arti4.git   # nunca github.com ni HTTPS
-   git config user.email          # tiene que decir purbanir@gmail.com
-   git status                     # no deben aparecer fuentes/, evaluaciones/, prompt.md ni doc/privado/
-   git add . && git commit -m "Sitio de estudio Arti IV" && git push -u origin main
+   git config user.email          # tiene que decir purbanir@gmail.com; si no, parar
+   git status                     # no deben aparecer fuentes/, fuentes_que_faltaban/, evaluaciones/, prompt.md ni doc/privado/
+   git add . && git commit -m "…"
+   git rebase -r --root --exec 'git commit --amend --no-edit --reset-author'   # reescribe el autor de todos los commits (solo antes del primer push)
+   git log --format='%an <%ae>'   # todos: Pasquinell <purbanir@gmail.com>
+   git push -u origin main
    ```
 
 3. **Vos:** activá Pages en *Settings → Pages → `main` / (root)*. URL: `https://pasquinell.github.io/arti4/`.
@@ -60,81 +66,21 @@ No toques la configuración de git de la máquina.
 
 Están ordenados por impacto en el parcial. «≈ → ⚑» significa: cotejar las citas con el original, poner página y cambiar la marca a literal. Si una cita no aparece así en el texto, reescribirla o sacarla.
 
-### 2.1 Prioridad alta (textos ★★★ o ★★ sin original)
+### 2.1 Textos ya cotejados (segunda iteración)
 
-#### Fleury, S. (2003). *Políticas sociales y ciudadanía*. *Umbrales* 11, CIDES-UMSA
+Fleury, Repetto, Subirats, Coll-Planas, Buglioli et al., Fernández Castrillo y Giménez ya se cotejaron con el original: el detalle está en `doc/README.md` §5. Quedan abiertos:
 
-- **Bloque:** `#fleury` (n.º 2). Es el autor más preguntado del curso.
-- **Situación:** todo sale de resúmenes. Las citas van con ≈ y la editorial y el año están en duda (INDES-BID; otra fuente dice 1999).
-- **Qué hacer con el texto:**
-  - Pasar las citas de ≈ a ⚑.
-  - Confirmar las **cinco conceptualizaciones** (finalísticas, sectoriales, funcionales, operacionales, relacionales), las seis dimensiones y los cinco determinantes del campo. Son preguntas de examen con números: un error acá cuesta puntos.
-  - Verificar «campo de lucha», «principio de justicia», «desmercantilización», «"política" + "social" = contradicción» y la distinción entre exclusión y desigualdad.
-  - Corregir la referencia en las Fuentes del bloque y en `#bibliografia`.
-
-#### Coll-Planas, G. y Solà-Morales, R. (2019). *Guía para incorporar la interseccionalidad en las políticas locales*
-
-- **Bloque:** `#coll-planas` (n.º 9). Apareció en todos los parciales de la primera mitad.
-- **Situación:** el original está en catalán y no se pudo descargar. Las citas van con ≈ y salen de resúmenes.
-- **Qué hacer con el texto** (en la versión castellana que use el curso):
-  - Pasar las citas de ≈ a ⚑.
-  - Verificar los **tres modelos** (monofocal, discriminación múltiple, interseccional) y que se define como «teoría y estrategia».
-  - Verificar el rechazo del «coeficiente», las dos simplificaciones («ciudadanía en general» y un solo eje) y las fases de aplicación: diagnóstico participativo y evaluación en dos dimensiones.
-  - Decidir si se agrega el origen histórico. Hoy se omite porque un resumen dice «fines de los 90», que choca con Crenshaw (1989).
-
-#### Repetto, F., Filgueira, F. y Papadopulos, J. (2006). «La política» de la política social latinoamericana
-
-- **Bloque:** `#repetto` (n.º 5).
-- **Situación:** el original no está en línea. Las citas van con ≈ y la editorial «INDES-BID, Washington» no está verificada.
-- **Qué hacer con el texto:**
-  - Pasar las citas de ≈ a ⚑.
-  - Verificar «extrae, entrega, regula», la definición de política social por el **riesgo social** (y que no es «únicamente» eso) y el régimen de bienestar (Estado, mercado, familia, comunidad).
-  - Verificar los actores en escenarios formales e informales y el «déficit democrático». El simulacro (preg. 19) depende de esto último.
-
-#### Subirats, J. et al. (2008). *Análisis y gestión de políticas públicas*, caps. 1 y 2
-
-- **Bloque:** `#subirats` (n.º 6).
-- **Situación:** no se consultó el libro. Dos citas van con ≈ y sin página.
-- **Qué hacer con el texto:**
-  - Paginar las citas y pasarlas a ⚑.
-  - Verificar la definición de política pública, sus **ocho elementos constitutivos** y las **tres corrientes** (teoría del Estado, funcionamiento de la acción pública, evaluación).
-  - Verificar los modelos de Mény y Thoenig.
-
-#### Fernández Castrillo, B. (2017). *Texto, pretexto y contexto de las innovaciones en política de salud mental en el Uruguay progresista*. CSIC
-
-- **Bloque:** `#castrillo` (n.º 14).
-- **Situación:** se armó con resúmenes y con dos artículos de la autora (2014 y 2018).
-- **Qué hacer con el texto:**
-  - Verificar la balanza avances/límites del plan 2011.
-  - Verificar la crítica de la CPU al plan («rol pasivo»). Hoy va con ≈ y sale sólo de claves de examen.
-  - Verificar si «primera oportunidad para psicólogos» es de la autora. En su texto de 2014 dice que es la primera vez que se incorpora oficialmente a trabajadores sociales.
-  - Verificar el año de convocatoria de la CATP (2005 según Castrillo; el plan 2011 la ubica en el plan de 1986).
-  - Agregar citas ⚑.
-- **Complementaria:** el capítulo «Salud mental y políticas públicas» (2017) tampoco se consultó. Su `.call.compl` resume el artículo de 2018 como aproximación: reescribirlo con el capítulo.
-
-#### Buglioli, Severi, Ribeiro y Schenck (2019). «Uruguai», en *Sistemas híbridos de saúde*. CEBES
-
-- **Bloque:** `#sistema-salud` (n.º 13). Tiene un `.call.prov` (el recuadro rojo punteado) sin chip.
-- **Situación:** el PDF de cebes.org.br da 404. Lo atribuido a los autores sale de resúmenes; el resto, de la OPS 2021 y de las leyes.
-- **Qué hacer con el texto:**
-  - Verificar lo que se les atribuye: FONASA, JUNASA, ASSE, FNR, PIAS, los tres ejes (atención, gestión, financiamiento) y los tres espacios de participación.
-  - Confirmar las iniciales de los autores.
-  - Si todo cierra, sacar el `.call.prov`.
-  - Verificar el período mínimo de permanencia en un prestador (movilidad regulada). Hoy el sitio no da un número porque cambió con los años.
+- **Coll-Planas:** la clave oficial de EX22 n.º 6 («teoría y estrategia»). Esa expresión no está en la guía.
+- **Fernández Castrillo:**
+  - Confirmar el título del libro, porque el PDF no tiene colofón.
+  - Conseguir el capítulo complementario «Salud mental y políticas públicas» (2017) y reescribir su `.call.compl`.
+  - La crítica de la CPU y «primera oportunidad para psicólogos» no están en el capítulo y quedan como claves de examen.
+- **Giménez:** el año (2014 según el catálogo, 2015 según el programa), el título del libro y la editorial. El escaneo no trae portada.
+- **Plan 2011:** los topes de sesiones son 16/48 según el decreto que sintetiza Castrillo, pero 12/24 en el cuadro del MSP. Cotejarlos con el decreto en IMPO.
+- **De Lellis:** las diapositivas del curso destacan dos ideas que el bloque no tiene: la evaluación participativa examina la distribución del poder, y transferir buenas prácticas exige considerar redes, liderazgos y resistencias. Cotejarlas con el artículo (Revista IT, pp. 55-59) antes de sumarlas.
+- **Diapositivas:** las del módulo I traen ideas de la clase que no están en las lecturas: las condiciones materiales de la ciudadanía social, la desmercantilización según Esping-Andersen y los tipos de Estado. Si se agregan, que sea con otra fuente.
 
 ### 2.2 Bloques marcados `provisorio` (chip rojo en el encabezado)
-
-#### Giménez, L. (2015). «¿Como un jarrón? Participación de usuarios en la reforma de la salud». Trilce, pp. 249-263
-
-- **Bloque:** `#gimenez` (n.º 17).
-- **Situación:** se armó con el resumen de una ponencia del autor sobre el mismo tema. Leer el «jarrón» como participación decorativa es **interpretación nuestra del título**, y así está rotulado en la frase-ancla, en el paso 4 del diagrama y en el desarrollo. La «escalera de poder» del segundo diagrama es una síntesis didáctica propia.
-- **Qué hacer con el texto:**
-  - Confirmar o corregir la metáfora y los argumentos.
-  - Reemplazar las citas de la ponencia por citas del capítulo.
-  - Revisar si la escalera sigue sirviendo o si el autor propone su propia tipología.
-  - La cita de Rebellato y Giménez sobre autonomía (≈) salió de un TFG: verificarla.
-  - Aclarar el año: el programa dice 2015 y el catálogo, 2014.
-  - Sacar el chip y el `.call.prov`.
 
 #### Intendencia de Montevideo (2026). *Plan por la Diversidad Afectiva, Sexual y de Género 2026-2030*
 
@@ -166,12 +112,10 @@ Están ordenados por impacto en el parcial. «≈ → ⚑» significa: cotejar l
 | Montero (2012), «El concepto de intervención social…», *Rev. MEC-EDUPAZ* | `#alfaro` | El enlace del programa dio 403. Reescribirlo con el artículo. |
 | Bang (2011), *Eä* 2(3) (otras fuentes dicen 3(2)) | `#gimenez` | Se resumió desde la versión de 2009 y desde revisiones. Verificar la tabla de etapas y el volumen. |
 | Bottomore, en Marshall y Bottomore (1998) | `#fleury` | La distinción entre ciudadanía formal y sustantiva va como «lectura habitual». Verificarla en el texto. |
-| IRCAA/IRCCA (2025), regulación del cannabis | `#subirats` | Se usó el informe «Mercado regulado del cannabis al 31/12/25» (OUD/IRCCA). Confirmar que es el documento del programa. El informe da dos cifras de clubes (457 y 557) y se omitieron. |
+| OUD/SND (s. f.), *Regulación del mercado de cannabis en Uruguay. Segunda evaluación de la ley 19.172* | `#subirats` | Según las diapositivas del curso, esta es la complementaria, no el informe del IRCCA de 2025 que usa hoy el recuadro. Conseguirla y reescribir la `.call.compl`. |
 
 ### 2.4 Datos sueltos a confirmar (no requieren texto nuevo)
 
-- **Giorgi (2006):** en qué publicación salió. Se usó una copia sin fecha del INAU.
-- **Rodríguez et al.:** el texto hallado es la ponencia del 26/10/2011. El chip dice 2012, como el programa.
 - **García Prince:** el PDF dice San Salvador, 2008; el programa dice Costa Rica. Se usó San Salvador.
 - **Alfaro y Martin:** número de 2015 publicado en enero de 2016. Se usa 2016.
 - **Chávez y Piquinela:** el programa dice pp. 87-98 y el PDF, 88-99.

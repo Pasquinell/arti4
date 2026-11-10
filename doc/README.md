@@ -25,7 +25,7 @@ URL: `https://pasquinell.github.io/arti4/` (repo `Pasquinell/arti4`, Pages desde
 | `index.html` | **Fuente única de verdad.** HTML, CSS y JS inline, unos 920 KB. |
 | `img/jura.jpg` | Portada: Pedro Blanes Viale, *Jura de la Constitución de 1830* (1925), dominio público, Wikimedia Commons. |
 | `.nojekyll` | Evita que GitHub Pages procese el sitio con Jekyll. |
-| `.gitignore` | Excluye `fuentes/`, `evaluaciones/`, `prompt.md`, `doc/tools/out/` y `doc/privado/`. |
+| `.gitignore` | Excluye `fuentes/`, `fuentes_que_faltaban/`, `evaluaciones/`, `prompt.md`, `doc/tools/out/` y `doc/privado/`. |
 | `README.md` | Presentación del repo y créditos. |
 | `PENDIENTE.md` | Qué falta (publicación, textos por conseguir) y qué hacer con cada texto. Punto de partida para otra sesión. |
 | `doc/privado/` | **No se publica** (gitignored): análisis de exámenes (`exam_map.md`), notas por módulo, especificación de redacción y revisión final. |
@@ -60,20 +60,21 @@ Durante la construcción el HTML se armó concatenando partes (cabecera, intro, 
 Cada bloque es un autor o un texto, en este orden:
 
 1. Encabezado con chips: año, tipo de texto, prioridad para el parcial (★★★/★★/★) y, si corresponde, `provisorio`.
-2. Contexto y El problema.
-3. **Frase-ancla** (`.ancla`): una mnemotecnia o sigla, para no confundir autores.
-4. Uno o dos scrollies con diagrama SVG.
-5. **Ficha del texto**, con seis casilleros.
-6. Caso (`.call.caso`, con la clase `ficticio` si es ilustrativo).
-7. Recuadros: Trampa (`.call.trampa`), En el parcial (`.call.parcial`), Anticipación, Recontextualización, Nota, Complementaria (`.call.compl`) y Provisorio (`.call.prov`).
-8. Citas con ⚑ o ≈.
-9. Errores frecuentes.
-10. **Práctica para el parcial** (`.quiz`): V/F y múltiple opción interactivas (se marca la opción y se abre la justificación), más preguntas de desarrollo con respuesta modelo en `<details class="preg">`.
-11. Fuentes del bloque.
+2. **Esencia** (`.esencia`): uno o dos párrafos con la lectura condensada (tesis, conceptos clave, listas y números que se preguntan). Cuenta el contenido, no anuncia de qué trata.
+3. Contexto y El problema.
+4. **Frase-ancla** (`.ancla`): una mnemotecnia o sigla, para no confundir autores.
+5. Uno o dos scrollies con diagrama SVG.
+6. **Ficha del texto**, con seis casilleros.
+7. Caso (`.call.caso`, con la clase `ficticio` si es ilustrativo).
+8. Recuadros: Trampa (`.call.trampa`), En el parcial (`.call.parcial`), Anticipación, Recontextualización, Nota, Complementaria (`.call.compl`) y Provisorio (`.call.prov`).
+9. Citas con ⚑ o ≈.
+10. Errores frecuentes.
+11. **Práctica para el parcial** (`.quiz`): V/F y múltiple opción interactivas (se marca la opción y se abre la justificación), más preguntas de desarrollo con respuesta modelo en `<details class="preg">`.
+12. Fuentes del bloque.
 
 Cada repaso trae flashcards (`details.flash`), una tabla «¿de quién es?» y un mini-quiz mixto.
 
-**Cifras:** 21 bloques, 38 diagramas, 286 preguntas V/F o de múltiple opción (181 V/F: 96 F y 85 V; 105 de múltiple opción con las claves a-d repartidas) y 48 preguntas de desarrollo.
+**Cifras:** 21 bloques, 38 diagramas, 297 preguntas V/F o de múltiple opción (190 V/F: 103 F y 87 V; 107 de múltiple opción: a 24, b 37, c 25, d 21) y 48 preguntas de desarrollo.
 
 ## 4. Decisiones
 
@@ -111,31 +112,69 @@ Trampas detectadas en esas pruebas:
 
 ## 5. Datos no confirmados o en conflicto
 
-**Textos que no se pudieron leer en el original.** Su contenido sale de resúmenes de cátedra o de estudiantes y de fuentes secundarias:
+**Textos cotejados con el original (segunda iteración, noviembre de 2026).** Las citas pasaron a ⚑ con página y la referencia se corrigió con los datos del PDF:
 
-- **Fleury (2003):** no se pudo cotejar el texto: citas con ≈. Se cita la edición del programa (*Umbrales*, 11, CIDES-UMSA); circuló antes como material del INDES-BID (otra fuente lo fecha en 1999). Buscar esa edición para pasar las citas a ⚑.
-- **Repetto, Filgueira y Papadopulos (2006):** editorial INDES-BID sin verificar. Citas con ≈.
-- **Subirats et al. (2008):** citas con ≈, sin página.
-- **Coll-Planas y Solà-Morales (2019):** la guía original está en catalán y no se pudo descargar. Citas con ≈. No se indica década de origen de la interseccionalidad: un resumen dice «fines de los 90», lo que no cuadra con Crenshaw (1989).
-- **Buglioli et al. (2019):** el PDF de CEBES da 404. Lleva `.call.prov` y se completó con la OPS y las leyes.
-- **Fernández Castrillo (2017):** se usaron el resumen y dos artículos de la autora (2014 y 2018). El capítulo complementario no se consultó.
-- **Giménez (2015):** bloque `provisorio`. Se usó el resumen de una ponencia de 2015 sobre el mismo tema. Leer el «jarrón» como participación decorativa es nuestra interpretación del título, y el sitio lo dice. El catálogo del libro dice 2014.
+- **Fleury (2002):**
+  - Se cotejó con *Umbrales* 11, CIDES-UMSA, La Paz, septiembre de 2002, pp. 189-218. El artículo está fechado en junio de 1999 (curso INDES-BID) y el programa dice 2003; el sitio aclara las tres fechas.
+  - Listas confirmadas: 5 conceptualizaciones, 6 dimensiones, 5 determinantes, 5 dimensiones de la ciudadanía y **8** tensiones (no «siete más una»).
+  - La meta-política es de Santos (1993), y de Boaventura Santos viene también la distinción entre desigualdad y exclusión.
+- **Repetto, Filgueira y Papadopulos (2006):**
+  - INDES-BID, Washington, mimeo. El año sale del programa y de los metadatos del PDF.
+  - La paginación sigue el número impreso arriba de cada hoja: la hoja 2 del PDF es la p. 1.
+  - El texto define el «déficit democrático» (p. 30), lo que respalda la pregunta 19 del simulacro.
+- **Subirats et al. (2008):**
+  - Ariel, caps. 1 y 2, pp. 17-47.
+  - Confirmados los 8 elementos (a-h, pp. 38-41), las 3 corrientes (p. 17) y los 3 modelos de Mény y Thoenig (pp. 18-19). La tabla seguía otro orden y ahora sigue el del libro.
+- **Coll-Planas y Solà-Morales (2019):**
+  - Versión castellana: Ajuntament de Terrassa, UVic-UCC y CEPS, trad. L. Martínez López, ISBN 978-84-15421-12-2.
+  - Es «coeficiente de opresión», no «de discriminación».
+  - La guía dice «finales de la década de 1990» y en la misma frase cita a Crenshaw (1989). Esa inconsistencia es del propio texto y se explica en una nota.
+  - **«Teoría y estrategia» no figura en la guía:** viene de las claves de examen. La clave oficial de EX22 n.º 6 no está confirmada.
+- **Buglioli, Severi, Ribero y Schenck (2019):**
+  - Cap. 11, pp. 547-601, Cebes, en portugués: las citas llevan «(traducción nuestra)». El tercer autor es **Víctor Ribero**, no «Ribeiro».
+  - Se sacó la `.call.prov`.
+  - Las metas pesan el 10 % de lo que los prestadores reciben del FONASA según el capítulo (citando a la JUNASA) y ≈ 8 % según la OPS 2021. El SVG muestra el número de la OPS.
+- **Fernández Castrillo (2017):**
+  - Cap. 6, pp. 95-113. Es un texto descriptivo.
+  - Los límites del plan 2011 salen de sus artículos de 2014 y 2018.
+  - La crítica de la CPU («rol pasivo») y «primera oportunidad para psicólogos» **no están en el capítulo**: quedan como claves de examen y el bloque lo aclara.
+  - El año de la CATP (2005) es el que da la autora.
+  - El título del libro no se pudo confirmar, porque el PDF no tiene colofón; se mantiene el de los resúmenes del curso.
+  - El capítulo complementario «Salud mental y políticas públicas» sigue sin consultarse.
+- **Giménez (2014/2015):**
+  - Se revisó con el capítulo escaneado (pp. 249-263) y dejó de ser provisorio.
+  - El jarrón es la frase de un usuario entrevistado (p. 258, apartado «¿Integración real o decorativa?»).
+  - Los tres interrogantes finales (TAP) son: carácter emancipatorio, relación de los colectivos con el Estado y construcción de colectivos.
+  - La «escalera» didáctica se reemplazó por las gradaciones que retoma el autor: formar, tener y tomar parte; fin y medio; Arnstein; Brager y Specht.
+  - El año sigue sin resolver, porque el escaneo no trae portada: el catálogo dice 2014 y el programa, 2015. El chip queda en 2015.
+- **Giorgi (2006):** según el programa, se publicó en el Seminario *Drogas y exclusión social*, Encare / RIOD Nodo Sur, Montevideo: Ed. Atlántica.
+- **Abramovich:** el bloque decía que los derechos «no dictan el contenido». El texto dice que inciden en contenidos, orientación, elaboración e implementación (p. 44). Se corrigió.
+
+**Siguen sin consultarse:**
+
 - **Bang (2011):** el sitio de la revista está caído. Se resumió desde la versión de 2009 y desde revisiones. El volumen figura como 2(3) o 3(2) según la fuente.
 - **De Lellis y Di Nella (2007), De Lellis, Saforcada y Mozobancyk (2010), Montero (2012):** no se consiguieron. Las complementarias lo aclaran y no inventan contenido.
-- **Bottomore, ciudadanía formal y sustantiva:** figura como «lectura habitual», sin verificar en el texto.
-- **Crítica de la CPU al plan 2011 («rol pasivo»):** sólo aparece en claves de examen. Va con ≈.
+- **Bottomore, ciudadanía formal y sustantiva:** figura como «lectura habitual», sin verificar en el texto. No está en Fleury.
+- **Cannabis:** según las diapositivas del curso, la complementaria es «OUD/SND, *Segunda evaluación de la ley 19.172*», no el informe del IRCCA. Ese documento no se consiguió.
+
+**Plan 2011, topes de sesiones:**
+- el decreto, según lo sintetiza Castrillo: Modo 1 = 16 sesiones y Modo 2 = 48;
+- el cuadro de derechos y beneficios del MSP que ella misma reproduce: 12 y 24.
+
+El sitio usa 16/48/144 para adultos y 12/24 para niños. Falta cotejarlo con el decreto en IMPO.
+
+**Plan Nacional de Salud Mental 2020-2027.** Se elaboró en seis áreas temáticas, pero el texto aprobado ordena sus líneas de trabajo de otra forma: rectoría y gobernanza, intersectorialidad, promoción y prevención, atención, gestión humana y capacitación, y sistemas de información. Las dos listas figuran en `marco-sm`, aclaradas, y salen del PDF oficial (cap. 2 y cap. 8-9).
 
 **Bloques `provisorio` porque son nuevos en el programa** (no hay preguntas de examen; el contenido sale del texto original público):
 
 - `plan-diversidad`
 - `lopez-gomez`
 - `rydel` (el artículo no define los niveles de prevención: se usaron las definiciones clásicas y se avisa)
-- `gimenez`
 
 **Fechas y páginas que difieren del programa:**
 
 - García Prince: el PDF dice San Salvador, 2008; el programa dice Costa Rica.
-- Rodríguez et al.: el texto hallado es la ponencia de octubre de 2011; se mantiene 2012, como el programa.
+- Rodríguez et al.: se publicó en 2012 en *Vulnerabilidad y exclusión*, Uruguay Social vol. 5, MIDES-DINAPS y FCS-Udelar, pp. 239-248. Las citas son de la ponencia de octubre de 2011.
 - Alfaro y Martin: número de 2015 publicado en enero de 2016; se usa 2016.
 - Rydel et al.: el programa dice pp. 129-154 y el PDF, 132-158.
 - Chávez y Piquinela: el programa dice pp. 87-98 y el PDF, 88-99. Se cita según el PDF.
@@ -146,7 +185,8 @@ Trampas detectadas en esas pruebas:
 
 ## 6. Pendiente
 
-- Cuando lleguen los textos 2026 de la bibliografía: revisar los bloques provisorios y los de la lista anterior. Si se confirma la letra de las citas ≈, pasarlas a ⚑.
+- Siguen provisorios `plan-diversidad`, `lopez-gomez` y `rydel`: revisarlos cuando se consigan los textos del curso.
+- De Lellis: las diapositivas destacan que la evaluación participativa examina la distribución del poder y que transferir buenas prácticas exige considerar redes, liderazgos y resistencias. Cotejarlo con el artículo antes de sumarlo.
 - No hay retratos de los autores: son contemporáneos y no hay imágenes con licencia libre.
 
 ## 7. Diseño
