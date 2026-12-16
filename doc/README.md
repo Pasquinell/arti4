@@ -216,6 +216,8 @@ Además: rojo `--red` para trampas y alertas, y dorado `--gold` para prioridad. 
 
 **Móvil (≤ 900 px).** El diagrama queda fijo arriba (máx. 50 vh) y los pasos pasan por debajo. Los botones de módulo se ocultan en ≤ 820 px.
 
+**Alturas en `--vh`, no en `vh`.** Pasos, diagrama fijo, portada y portadillas usan `calc(var(--vh,1vh)*N)`. `--vh` se fija en el `<script>` del `<head>` con `innerHeight/100` y sólo se recalcula si cambia el ancho (rotación). Motivo: con los pasos medidos en `vh`, que la barra del navegador del iPad aparezca u oculte cambiaba el alto de todos los pasos y la página «saltaba» varias secciones mientras se scrolleaba. Medido en Chrome emulado a 820×1180 con −60 px de alto: la última sección se corría 8253 px antes y 0 px después (también a 1180×820). No usar `vh` nuevo en elementos dentro del flujo.
+
 ## 8. Cómo funciona el código
 
 - **Scrollytelling** (`.scrolly`, o `.scrolly flip` con el diagrama a la izquierda): pasos `.step > .sc` y figura `.fig > .frame > svg`.
