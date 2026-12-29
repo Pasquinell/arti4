@@ -14,3 +14,7 @@ Sitio: https://pasquinell.github.io/arti4/
 ## Aviso
 
 No es material del equipo docente. Puede contener errores: ante cualquier duda, consultá los textos originales y a tus docentes.
+
+## Índice general
+
+Esta guía forma parte de [Guías de Psicología Udelar](https://pasquinell.github.io/guias-psicologia/). El repo que indexa todas las guías es [`guias-psicologia`](https://github.com/Pasquinell/guias-psicologia).
