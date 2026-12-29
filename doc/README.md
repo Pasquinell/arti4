@@ -32,6 +32,7 @@ URL: `https://pasquinell.github.io/arti4/` (repo `Pasquinell/arti4`, Pages desde
 | `doc/tools/check.py` | Chequeos estáticos: balance de etiquetas, `data-s` vs. pasos, ids duplicados, enlaces `#` rotos, imágenes ausentes. |
 | `doc/tools/figs_preview.py` | Genera páginas con todos los diagramas en estado final (claro u oscuro). |
 | `doc/tools/cdp.mjs` | Chrome headless por DevTools: scroll real, capturas, errores de JS y desborde horizontal. Admite `CDP_PORT` y `CHROME_PROFILE` para correr varias pruebas a la vez. |
+| `notebooklm/` | **No se publica** (excluida en `.git/info/exclude`): cuatro podcasts para NotebookLM (guía, material extraído de `index.html` y prompt por episodio). Ver `notebooklm/LEEME.md`; si cambia el sitio, regenerar con `python3 -I notebooklm/extraer_material.py index.html notebooklm`. |
 
 **Material que no se publica:**
 
